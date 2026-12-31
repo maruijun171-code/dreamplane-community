@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>管理后台 — DreamPlane</title>
+<link rel="stylesheet" href="../styles.css"><link rel="stylesheet" href="./admin.css">
+</head>
+<body>
+<header class="header"><a class="brand" href="../index.html">DREAM<span>PLANE</span><small>ADMIN</small></a>
+<nav class="nav"><a href="../index.html">返回网站</a><a href="#" id="logout">退出登录</a></nav></header>
+<main class="admin">
+<h1>文章管理</h1>
+<p id="status" role="status">正在连接管理员服务…</p>
+<form id="login"><label>管理员密钥<input id="password" type="password" required autocomplete="current-password"></label><button type="submit">登录</button></form>
+<div id="workspace" hidden>
+<section class="sidebar"><button id="new" type="button">＋ 新建文章</button><div id="posts"></div></section>
+<form id="editor">
+<label>文章标题<input id="title" required maxlength="100"></label>
+<label>分类<select id="category"><option>电脑技术</option><option>网络知识</option><option>工具资源</option><option>学习成长</option></select></label>
+<label>首页简介<textarea id="summary" required maxlength="200" rows="2"></textarea></label>
+<label for="markdown">正文</label>
+<div class="toolbar">
+<button type="button" data-wrap="## ">标题</button><button type="button" data-wrap="**">加粗</button>
+<button type="button" data-wrap="- ">列表</button>
+<button class="upload" id="chooseFile" type="button">上传图片或附件</button><input type="file" id="upload" multiple hidden>
+</div>
+<textarea id="markdown" required rows="16" maxlength="100000" placeholder="输入正文，空行分段。可使用上方按钮插入格式。"></textarea>
+<div id="files"></div>
+<p class="hint">支持标题、加粗、列表和 HTTPS 链接。图片与附件在发布时公开，每篇本次上传总计最多 10 MB。</p>
+<button id="preview" type="button">预览正文</button>
+<div id="previewBody" class="preview" hidden></div>
+<button id="publish" type="submit">发布文章</button>
+</form>
+</div>
+</main>
+<script type="module" src="./admin.js"></script>
+</body></html>

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 230" role="img" aria-labelledby="title desc">
+<title id="title">DNS 与网站访问流程</title>
+<desc id="desc">浏览器向 DNS 解析器查询域名并取得地址，然后连接网站服务器。</desc>
+<rect width="720" height="230" rx="12" fill="#101b30"/>
+<g fill="#182b45" stroke="#72e5ed" stroke-width="1.5">
+<rect x="24" y="66" width="180" height="92" rx="8"/>
+<rect x="270" y="66" width="180" height="92" rx="8"/>
+<rect x="516" y="66" width="180" height="92" rx="8"/>
+</g>
+<g fill="#e6f7ff" font-family="sans-serif" font-size="20" text-anchor="middle">
+<text x="114" y="103">浏览器</text><text x="360" y="103">DNS 解析器</text><text x="606" y="103">网站服务</text>
+</g>
+<g fill="#aebbd1" font-family="sans-serif" font-size="14" text-anchor="middle">
+<text x="114" y="132">输入域名</text><text x="360" y="132">返回地址记录</text><text x="606" y="132">响应请求</text>
+<text x="237" y="54">查询</text><text x="483" y="54">连接</text>
+</g>
+<g stroke="#72e5ed" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<path d="M208 112h56m-8-6 8 6-8 6"/>
+<path d="M454 112h56m-8-6 8 6-8 6"/>
+</g>
+<text x="360" y="198" fill="#aebbd1" font-family="sans-serif" font-size="14" text-anchor="middle">浏览器取得地址后连接网站服务</text>
+</svg>

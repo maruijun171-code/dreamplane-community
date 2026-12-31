@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="了解域名、DNS 和网站访问的基本过程，并用 Windows 的 nslookup 查看域名解析结果。">
+<title>域名、DNS 与网站访问：基础概念 — DreamPlane</title>
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../styles.css">
+<style>
+.reading{max-width:780px;margin:auto;padding:65px 24px 100px}
+.back{color:var(--cyan);font-size:12px}
+.reading h1{font-size:clamp(32px,5vw,48px);line-height:1.4;letter-spacing:0;margin:28px 0 14px}
+.byline{font:12px sans-serif;color:#8290aa}
+.body{font-size:15px;line-height:2;color:#c2cadd}
+.body h2{font-size:23px;color:#f4f6ff;margin:40px 0 10px}
+.body li{padding:5px 0}
+.body strong,.body a{color:var(--cyan)}
+.body figure{margin:24px 0}
+.body img{display:block;width:100%;height:auto}
+.body figcaption,.tip{font-size:13px;color:#aebbd1}
+.tip{border-left:2px solid var(--cyan);background:#111c31;padding:15px 20px;margin:24px 0}
+.body pre{overflow:auto;background:#111c31;padding:16px 20px;color:#d7f8fa;line-height:1.6}
+</style>
+</head>
+<body>
+<header class="header"><a class="brand" href="../index.html">DREAM<span>PLANE</span><small>KNOWLEDGE COMMUNITY</small></a><a class="cta" href="../index.html">返回首页 ↗</a></header>
+<main class="reading">
+<a class="back" href="../index.html#latest">← 返回知识库</a>
+<div class="eyebrow" style="margin-top:35px">FIELD GUIDE / 002</div>
+<h1>域名、DNS 与网站访问：基础概念</h1>
+<div class="byline">网络知识 · 基础指南 · 2026.12.30</div>
+<div class="body">
+<p>在浏览器中输入网址后，浏览器通常需要先找到服务器的 IP 地址。域名系统（DNS）负责查询域名对应的记录，帮助设备找到访问目标。</p>
+<h2>01. 认识域名和 DNS</h2>
+<p>以 <strong>www.example.com</strong> 为例，它是一个域名。DNS 可以返回地址记录，也可以返回指向另一个域名的别名记录。网站还可能使用多个地址或内容分发网络（CDN）。</p>
+<h2>02. 看懂访问过程</h2>
+<figure>
+<img src="../assets/dns-flow.svg" alt="浏览器查询 DNS 获取地址，再通过网络连接网站服务器的流程示意图">
+<figcaption>简化示意图。实际查询可能使用缓存，解析器也可能继续查询其他 DNS 服务器。</figcaption>
+</figure>
+<p>浏览器或系统先检查可用的缓存。需要查询时，递归解析器会获取域名记录。浏览器取得地址后，与目标服务建立连接。访问 HTTPS 网站时，还会验证证书并建立加密连接。</p>
+<h2>03. 在 Windows 上查看解析结果</h2>
+<ol>
+<li>打开开始菜单，搜索并打开「命令提示符」。</li>
+<li>输入下面的命令，然后按回车。</li>
+</ol>
+<pre><code>nslookup example.com</code></pre>
+<ol start="3">
+<li>查看输出中的服务器和地址。结果可能随网络、解析器和时间变化。</li>
+<li>把域名替换成你要查询的网站域名，再运行一次。只输入域名，不包含 https:// 或路径。</li>
+</ol>
+<div class="tip">如果查询失败，先检查域名拼写和网络连接。浏览器可能使用自己的安全 DNS 设置，因此浏览器与命令行的结果有时不同。</div>
+<h2>04. 网站打不开时怎么排查</h2>
+<p>先确认网址拼写正确，并尝试访问其他网站。若只有一个网站打不开，可查看 DNS 查询是否成功。即使解析成功，服务器、网络连接或证书问题仍可能导致访问失败。</p>
+<p>想进一步了解 DNS，可阅读 <a href="https://www.cloudflare.com/zh-cn/learning/dns/what-is-dns/">Cloudflare 的 DNS 入门说明</a>。</p>
+</div>
+</main>
+<footer class="wrap footer"><span>© 2026 DREAMPLANE. KEEP EXPLORING.</span><a href="../index.html">BACK TO HOME ↑</a></footer>
+</body>
+</html>

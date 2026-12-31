@@ -1,0 +1,7 @@
+/*
+  X-Content-Type-Options: nosniff
+/assets/downloads/*
+  Content-Type: application/octet-stream
+  Content-Disposition: attachment
+/admin/*
+  Cache-Control: no-store
